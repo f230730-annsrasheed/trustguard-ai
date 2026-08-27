@@ -1,0 +1,2 @@
+/** @type {import('tailwindcss').Config} */
+export default { content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'], theme: { extend: { fontFamily: { sans: ['Inter','ui-sans-serif','system-ui'], display: ['Manrope','Inter','sans-serif'] }, colors: { ink: '#07111f', panel: '#0c1a2b', line: '#1b3448', teal: { 400:'#26d6c8', 500:'#14b8a6' } }, boxShadow: { glow:'0 0 50px rgba(20,184,166,.12)' } } }, plugins: [] }

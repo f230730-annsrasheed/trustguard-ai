@@ -1,0 +1,6 @@
+export type RiskBand = 'Low' | 'Medium' | 'High' | 'Critical'
+export interface Message { id:string; speaker:string; timestamp:string|null; text:string; redacted_text:string }
+export interface Signal { type:string; title:string; description:string; why_it_matters:string; severity:number; confidence:number; evidence_message_ids:string[]; reason:string; alternative_explanation:string; sources:('rules'|'gemini'|'qwen')[] }
+export interface TimelineEvent { stage:string; title:string; message_id:string; summary:string }
+export interface ImageExtraction { messages:{id:string;speaker:string;text:string}[]; extraction_confidence:number; uncertainties:string[]; temporary_files_deleted:boolean; model_version:string }
+export interface AnalysisResult { analysis_id:string; risk_score:number; risk_band:RiskBand; overall_confidence:number; top_concerns:string[]; signals:Signal[]; evidence_messages:Message[]; timeline:TimelineEvent[]; uncertainties:string[]; recommended_actions:string[]; scoring_factors:string[]; disclaimer:string; metadata:{analysis_mode:'hybrid'|'rule-based';model_version:string;prompt_version:string;retention_status:string;processed_message_count:number;model_attempted:boolean} }

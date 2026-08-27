@@ -1,0 +1,59 @@
+services:
+  - type: web
+    name: trustguard-api
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_FALLBACK_PROVIDER
+        value: rules
+      - key: GEMINI_TEXT_MODEL
+        value: gemini-3.6-flash
+      - key: GEMINI_VISION_MODEL
+        value: gemini-3.6-flash
+      - key: QWEN_API_KEY
+        sync: false
+      - key: QWEN_BASE_URL
+        value: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+      - key: QWEN_TEXT_MODEL
+        value: qwen-plus
+      - key: QWEN_VISION_MODEL
+        value: qwen-vl-plus
+      - key: MODEL_TIMEOUT_SECONDS
+        value: "30"
+      - key: MAX_CONVERSATION_CHARACTERS
+        value: "50000"
+      - key: MAX_IMAGE_SIZE_MB
+        value: "8"
+      - key: MAX_IMAGE_COUNT
+        value: "5"
+      - key: MAX_IMAGE_DIMENSION
+        value: "8000"
+      - key: CORS_ORIGINS
+        value: http://localhost:5173
+      - key: ENABLE_SCREENSHOT_ANALYSIS
+        value: "true"
+      - key: DATA_RETENTION_MINUTES
+        value: "0"
+      - key: FEEDBACK_DATABASE_PATH
+        value: feedback.db
+      - key: RATE_LIMIT_REQUESTS
+        value: "20"
+      - key: RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+
+  - type: static
+    name: trustguard-ai
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
